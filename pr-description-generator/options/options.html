@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <style>
+        :root {
+            --gh-bg: #0d1117;
+            --gh-bg-secondary: #010409;
+            --gh-text: #c9d1d9;
+            --gh-text-secondary: #8b949e;
+            --gh-border: #30363d;
+            --gh-input-bg: #0d1117;
+            --gh-input-border: #30363d;
+            --gh-btn-primary-bg: #238636;
+            --gh-btn-primary-hover: #2ea043;
+            --gh-btn-secondary-bg: #21262d;
+            --gh-btn-secondary-hover: #30363d;
+        }
+
+        body {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--gh-bg-secondary);
+            color: var(--gh-text);
+        }
+
+        .header {
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--gh-border);
+            padding-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 400;
+            margin: 0 0 8px 0;
+            color: var(--gh-text);
+        }
+
+        .subtitle {
+            color: var(--gh-text-secondary);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .section {
+            background: var(--gh-bg);
+            border: 1px solid var(--gh-border);
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 16px;
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--gh-border);
+            font-weight: 600;
+            color: var(--gh-text);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--gh-text);
+        }
+
+        input[type="text"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 5px 12px;
+            border: 1px solid var(--gh-input-border);
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 20px;
+            background-color: var(--gh-input-bg);
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            color: var(--gh-text);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #58a6ff;
+            box-shadow: 0 0 0 3px rgba(56, 139, 253, 0.3);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin: 0;
+            accent-color: #2f81f7;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: var(--gh-text-secondary);
+            margin-top: 6px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--gh-border);
+        }
+
+        button {
+            padding: 6px 16px;
+            border: 1px solid rgba(240, 246, 252, 0.1);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 20px;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .primary-btn {
+            background: var(--gh-btn-primary-bg);
+            color: white;
+            font-weight: 600;
+        }
+
+        .primary-btn:hover {
+            background: var(--gh-btn-primary-hover);
+        }
+
+        .secondary-btn {
+            background: var(--gh-btn-secondary-bg);
+            color: var(--gh-text);
+        }
+
+        .secondary-btn:hover {
+            background: var(--gh-btn-secondary-hover);
+            border-color: #8b949e;
+        }
+
+        .status {
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 16px;
+            font-size: 14px;
+            display: none;
+            border: 1px solid transparent;
+        }
+
+        .status.success {
+            background: rgba(46, 160, 67, 0.15);
+            color: #3fb950;
+            border-color: rgba(46, 160, 67, 0.4);
+        }
+
+        .status.error {
+            background: rgba(248, 81, 73, 0.1);
+            color: #f85149;
+            border-color: rgba(248, 81, 73, 0.4);
+        }
+
+        .api-status {
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .api-status.valid {
+            color: #3fb950;
+        }
+
+        .api-status.invalid {
+            color: #f85149;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>PR Description Generator Settings</h1>
+        <p class="subtitle">Configure your AI provider and generation preferences</p>
+    </div>
+
+    <div class="section">
+        <h2>AI Configuration</h2>
+
+        <div class="form-group">
+            <label for="aiProvider">AI Provider</label>
+            <select id="aiProvider">
+                <option value="gemini">Google Gemini</option>
+                <option value="openai">OpenAI (GPT)</option>
+                <option value="local">Local Template</option>
+            </select>
+            <div class="help-text">Select your preferred AI provider</div>
+        </div>
+
+        <div class="form-group">
+            <label for="apiKey">API Key</label>
+            <input type="password" id="apiKey" placeholder="Enter your API key">
+            <div class="help-text">
+                Your API key is stored locally and never sent to our servers.
+                <span id="apiStatus" class="api-status"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="model">Model</label>
+            <select id="model">
+                <!-- Options will be populated by JS -->
+            </select>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Generation Settings</h2>
+
+        <div class="form-group">
+            <label for="tone">Writing Tone</label>
+            <select id="tone">
+                <option value="professional">Professional</option>
+                <option value="concise">Concise</option>
+                <option value="detailed">Detailed</option>
+                <option value="friendly">Friendly</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <div class="checkbox-group">
+                <input type="checkbox" id="includeSummary" checked>
+                <label for="includeSummary">Include summary section</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="checkbox-group">
+                <input type="checkbox" id="includeTesting" checked>
+                <label for="includeTesting">Include testing instructions</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="customPrompt">Custom Prompt</label>
+            <textarea id="customPrompt"
+                placeholder="Add any specific requirements for the generated description..."></textarea>
+            <div class="help-text">This will be appended to the AI prompt</div>
+        </div>
+    </div>
+
+    <div id="statusMessage" class="status"></div>
+
+    <div class="button-group">
+        <button id="saveBtn" class="primary-btn">Save Settings</button>
+        <button id="testBtn" class="secondary-btn">Test API Connection</button>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>

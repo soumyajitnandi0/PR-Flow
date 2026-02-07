@@ -1,0 +1,22 @@
+#generate-pr-description {
+  margin-right: 8px !important;
+}
+
+#generate-pr-description:hover {
+  opacity: 0.9;
+}
+
+#generate-pr-description:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
